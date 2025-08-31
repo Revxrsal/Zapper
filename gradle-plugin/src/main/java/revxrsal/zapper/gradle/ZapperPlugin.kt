@@ -12,7 +12,7 @@ import java.io.File
 /**
  * The plugin version
  */
-private const val PLUGIN_VERSION: String = "1.0.3"
+private const val PLUGIN_VERSION: String = "1.0.4"
 
 /**
  * The Zapper Gradle plugin collects information about the zapped dependencies
@@ -21,7 +21,7 @@ private const val PLUGIN_VERSION: String = "1.0.3"
 class ZapperPlugin : Plugin<Project> {
 
     override fun apply(project: Project) {
-        if (!project.plugins.hasPlugin("com.github.johnrengelman.shadow")) {
+        if(project.tasks.none { it.name.equals("shadowJar") }){
             error("ShadowJar is required by the Zapper Gradle plugin. Please add ShadowJar v8.11.0")
         }
 
